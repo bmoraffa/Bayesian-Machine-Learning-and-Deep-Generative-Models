@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus · Bayesian Machine Learning and Deep Generative Models</title>
+<meta name="description" content="Syllabus for the graduate course Bayesian Machine Learning and Deep Generative Models: aims, prerequisites, learning outcomes, key topics and texts.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var t=localStorage.getItem("bmml-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="assets/js/site.js"></script>
+</head>
+<body data-page="syllabus" data-root="./">
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Course notes"></nav>
+  <main class="content" id="content">
+    <article class="page">
+      <header class="chapter-head">
+        <p class="kicker">Syllabus</p>
+        <h1>About the course</h1>
+        <p class="subtitle">What the course covers, what it assumes, and what you will be able to do at the end.</p>
+      </header>
+
+      <p class="lede">This is a graduate course on how to reason with uncertainty at scale. It starts with the measure-theoretic probability needed to state Bayes' theorem in full generality, and ends with diffusion models and flow matching used as priors for Bayesian inverse problems.</p>
+
+      <p>In between, students learn Bayesian modeling, including nonparametric models whose complexity grows with the data, and the three families of methods that turn a posterior from a formula into something we can compute with. The first is Monte Carlo: importance sampling, Markov chain Monte Carlo, Hamiltonian Monte Carlo and sequential Monte Carlo. The second is variational inference: the ELBO, reparameterization, variational autoencoders and normalizing flows. The third is transport by stochastic and ordinary differential equations: score-based diffusion, probability-flow ODEs, flow matching and Schrödinger bridges. By the end, students should be able to read current research in these areas, derive and implement the methods, and say when each one will fail.</p>
+
+      <h2 id="approach">Approach</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:32%">Principle</th><th>What it means in practice</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Measure theory, only what is needed</strong></td><td>The first part teaches σ-algebras, integration, Radon–Nikodym derivatives, conditional expectation and kernels from scratch. Every abstraction is motivated by a later use: densities that do not exist, conditioning on null events, laws on path space.</td></tr>
+          <tr><td><strong>Prove what we use</strong></td><td>Definitions and theorems are stated precisely. Results the course relies on are proved; long foundational proofs are sketched with references.</td></tr>
+          <tr><td><strong>One thread throughout</strong></td><td>Bayes' theorem defines the target. Monte Carlo, variational inference and transport by differential equations are three ways to reach it, and the final chapters combine them.</td></tr>
+          <tr><td><strong>Derive, then implement</strong></td><td>Every algorithm is derived before it is coded, and every chapter checks a key result numerically.</td></tr>
+          <tr><td><strong>Know when it fails</strong></td><td>Weight degeneracy, slow mixing, mode-seeking, posterior collapse, discretization error and biased guidance are treated as part of each method, not as footnotes.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="prerequisites">Prerequisites</h2>
+      <p>The course assumes undergraduate probability, linear algebra and multivariable calculus, and an introductory machine learning course. Measure theory, stochastic calculus and graduate statistics are not assumed; the parts of them we need are taught in the notes. Students who have not seen Bayesian methods before will find the <a href="https://bmoraffa.github.io/bayesian-methods-for-machine-learning/">undergraduate notes, Bayesian Models for Machine Learning</a>, a useful first pass.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:32%">Background</th><th>What we rely on</th></tr></thead>
+        <tbody>
+          <tr><td>Probability</td><td>Random variables, expectation, conditional probability, the Gaussian distribution, the law of large numbers and central limit theorem at an undergraduate level</td></tr>
+          <tr><td>Linear algebra and calculus</td><td>Matrix calculus, eigendecomposition, the multivariate Gaussian, gradients and Jacobians, ordinary differential equations</td></tr>
+          <tr><td>Machine learning</td><td>Likelihood, regularization, gradient-based optimization, neural networks as parametric functions</td></tr>
+          <tr><td>Programming</td><td>Comfort with Python and NumPy</td></tr>
+          <tr><td>Taught in the course</td><td>Measure-theoretic probability, Markov kernels, Markov chain theory, Poisson point processes, Itô calculus, optimal transport</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="outcomes">Learning outcomes</h2>
+      <p>By the end of the course you will be able to:</p>
+      <ol class="outcomes">
+        <li>Use measure-theoretic probability to state Bayesian models precisely, including densities as Radon–Nikodym derivatives, conditioning by disintegration, and Bayes' theorem for dominated models.</li>
+        <li>Formulate Bayesian models with appropriate priors, analyze them with decision theory, and explain posterior consistency and the Bernstein–von Mises theorem, including when they fail.</li>
+        <li>Build and fit Bayesian nonparametric models: Dirichlet process mixtures, completely random measures and the Indian buffet process, hierarchical processes, and scalable Gaussian processes, and explain what their posteriors do and do not guarantee.</li>
+        <li>Design, implement and diagnose Monte Carlo methods: importance sampling, Metropolis–Hastings, Gibbs, Langevin and Hamiltonian Monte Carlo, and sequential Monte Carlo, and prove that they target the right distribution.</li>
+        <li>Derive and implement variational inference, from coordinate ascent to black-box and amortized methods, VAEs and normalizing flows, and analyze the bias that the choice of divergence introduces.</li>
+        <li>Use Itô calculus, the Fokker–Planck equation and Girsanov's theorem to derive score-based diffusion models, probability-flow ODEs, samplers and guidance.</li>
+        <li>Derive flow matching, rectified flow and stochastic interpolants, and relate them to optimal transport and Schrödinger bridges.</li>
+        <li>Combine generative priors with Bayes' theorem to solve inverse problems, and evaluate whether the resulting posterior samples are correct.</li>
+      </ol>
+
+      <h2 id="topics">Key topics</h2>
+      <p>The course is organized by idea rather than by calendar.</p>
+      <div class="topics">
+        <section class="topic">
+          <h3 id="topics-measure"><small>Part I</small>Measure-Theoretic Foundations</h3>
+          <ul>
+            <li>σ-algebras, measures, the π–λ theorem</li>
+            <li>Random variables, laws and push-forwards</li>
+            <li>The Lebesgue integral and convergence theorems</li>
+            <li>Radon–Nikodym derivatives, KL and total variation</li>
+            <li>Conditional expectation, Markov kernels, disintegration</li>
+            <li>Bayes' theorem in general form</li>
+          </ul>
+        </section>
+        <section class="topic">
+          <h3 id="topics-bayes"><small>Part II</small>Bayesian Inference</h3>
+          <ul>
+            <li>Exchangeability and de Finetti's theorem</li>
+            <li>Conjugate exponential families and hierarchical models</li>
+            <li>Decision theory, Bayes factors and the evidence</li>
+            <li>Posterior consistency and Bernstein–von Mises</li>
+            <li>Gaussian processes and Dirichlet processes</li>
+          </ul>
+        </section>
+        <section class="topic">
+          <h3 id="topics-mc"><small>Part III</small>Monte Carlo</h3>
+          <ul>
+            <li>Importance sampling and effective sample size</li>
+            <li>Markov chains on general state spaces</li>
+            <li>Metropolis–Hastings and Gibbs sampling</li>
+            <li>Langevin dynamics, MALA and Hamiltonian Monte Carlo</li>
+            <li>Particle filters, SMC samplers and tempering</li>
+          </ul>
+        </section>
+        <section class="topic">
+          <h3 id="topics-vi"><small>Part IV</small>Variational Inference</h3>
+          <ul>
+            <li>The ELBO and the geometry of KL divergence</li>
+            <li>Coordinate ascent and stochastic VI</li>
+            <li>Score-function and reparameterization gradients</li>
+            <li>Variational autoencoders and importance-weighted bounds</li>
+            <li>Normalizing flows and continuous-time flows</li>
+          </ul>
+        </section>
+        <section class="topic">
+          <h3 id="topics-bnp"><small>Part V</small>Bayesian Nonparametrics</h3>
+          <ul>
+            <li>Random partitions and Dirichlet process mixtures</li>
+            <li>Collapsed, slice and variational inference for DP mixtures</li>
+            <li>Pitman–Yor processes and power laws</li>
+            <li>Poisson processes and completely random measures</li>
+            <li>Indian buffet process and hierarchical Dirichlet process</li>
+            <li>Sparse GPs, GP classification and posterior contraction</li>
+          </ul>
+        </section>
+        <section class="topic">
+          <h3 id="topics-diffusion"><small>Part VI</small>Diffusion and Flows</h3>
+          <ul>
+            <li>Brownian motion, Itô calculus, Fokker–Planck, Girsanov</li>
+            <li>Score-based diffusion and time reversal</li>
+            <li>Probability-flow ODEs, samplers and guidance</li>
+            <li>Flow matching, rectified flow, stochastic interpolants</li>
+            <li>Optimal transport and Schrödinger bridges</li>
+            <li>Diffusion priors for Bayesian inverse problems</li>
+          </ul>
+        </section>
+      </div>
+
+      <h2 id="texts">Texts and readings</h2>
+      <p>The notes on this site are self-contained. The texts below cover the material in more depth, and every chapter ends with its own reading list of books and papers.</p>
+      <ul class="readings">
+        <li><span class="ref-authors">B. Moraffah</span>. <span class="ref-title">Geometry, Probability, and Learning: Foundations of Data Science and Machine Learning</span>, Vol. I.</li>
+        <li><span class="ref-authors">B. Moraffah</span> (2027). <span class="ref-title">Diffusion Generative Models: Theory, Dynamics, and Scale</span>. Springer.</li>
+        <li><span class="ref-authors">P. Billingsley</span> (1995). <span class="ref-title">Probability and Measure</span>, 3rd ed. Wiley.</li>
+        <li><span class="ref-authors">C. Robert and G. Casella</span> (2004). <span class="ref-title">Monte Carlo Statistical Methods</span>, 2nd ed. Springer.</li>
+        <li><span class="ref-authors">N. Chopin and O. Papaspiliopoulos</span> (2020). <span class="ref-title">An Introduction to Sequential Monte Carlo</span>. Springer.</li>
+        <li><span class="ref-authors">S. Ghosal and A. van der Vaart</span> (2017). <span class="ref-title">Fundamentals of Nonparametric Bayesian Inference</span>. Cambridge University Press.</li>
+        <li><span class="ref-authors">S. Särkkä and A. Solin</span> (2019). <span class="ref-title">Applied Stochastic Differential Equations</span>. Cambridge University Press.</li>
+        <li><span class="ref-authors">G. Peyré and M. Cuturi</span> (2019). <span class="ref-title">Computational Optimal Transport</span>. Foundations and Trends in Machine Learning.</li>
+      </ul>
+
+      <h2 id="computing">Computing</h2>
+      <p>Computation is in Python. The examples in the notes use NumPy and SciPy so that every algorithm is visible line by line; larger experiments can use any automatic-differentiation framework.</p>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page"></aside>
+</div>
+</body>
+</html>

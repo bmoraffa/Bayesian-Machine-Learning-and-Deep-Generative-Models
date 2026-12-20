@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes · Bayesian Machine Learning and Deep Generative Models</title>
+<meta name="description" content="All chapters of the graduate course notes.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem("bmml-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="../assets/js/site.js"></script>
+</head>
+<body data-page="notes" data-root="../">
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Course notes"></nav>
+  <main class="content" id="content">
+    <div class="page">
+      <header class="chapter-head">
+        <p class="kicker">Course notes</p>
+        <h1>The notes</h1>
+        <p class="subtitle">Twenty-two chapters in six parts. Part I supplies the measure theory; each later part builds on the one before.</p>
+      </header>
+
+      <p class="part-heading"><span>Part I</span>Measure-Theoretic Foundations</p>
+      <ul class="toc-list">
+        <li><a href="measure-spaces-probability.html"><span class="n">1</span><span class="t">Measure Spaces and Probability</span><span class="d">Why measure theory; σ-algebras, measures, the π–λ theorem, Lebesgue measure, random variables and push-forwards, independence, product measures and Kolmogorov extension.</span></a></li>
+        <li><a href="integration-radon-nikodym.html"><span class="n">2</span><span class="t">Integration, Densities, and the Radon–Nikodym Theorem</span><span class="d">The Lebesgue integral and convergence theorems, change of variables, Fubini–Tonelli, densities as Radon–Nikodym derivatives, KL and total variation, modes of convergence.</span></a></li>
+        <li><a href="conditional-expectation-bayes.html"><span class="n">3</span><span class="t">Conditional Expectation, Markov Kernels, and Bayes' Theorem</span><span class="d">Conditional expectation given a σ-algebra, Markov kernels, regular conditional distributions and disintegration, and Bayes' theorem for dominated models.</span></a></li>
+      </ul>
+
+      <p class="part-heading"><span>Part II</span>Bayesian Inference</p>
+      <ul class="toc-list">
+        <li><a href="bayesian-models-exchangeability.html"><span class="n">4</span><span class="t">Bayesian Models, Exchangeability, and de Finetti's Theorem</span><span class="d">Exchangeability and de Finetti, conjugate exponential families, predictive distributions, hierarchical models, and the choice of priors.</span></a></li>
+        <li><a href="decision-theory-asymptotics.html"><span class="n">5</span><span class="t">Decision Theory, Posterior Consistency, and Bernstein–von Mises</span><span class="d">Bayes rules, model comparison and the evidence, posterior consistency and contraction, and the Bernstein–von Mises theorem.</span></a></li>
+        <li><a href="gaussian-dirichlet-processes.html"><span class="n">6</span><span class="t">Gaussian Processes and Dirichlet Processes</span><span class="d">Priors on functions and on distributions: GP regression, the Dirichlet process, stick-breaking, the Chinese restaurant process and DP mixtures.</span></a></li>
+      </ul>
+
+      <p class="part-heading"><span>Part III</span>Monte Carlo</p>
+      <ul class="toc-list">
+        <li><a href="monte-carlo-importance-sampling.html"><span class="n">7</span><span class="t">Monte Carlo and Importance Sampling</span><span class="d">Monte Carlo error, rejection sampling, importance sampling with Radon–Nikodym weights, self-normalization, effective sample size and the curse of dimension.</span></a></li>
+        <li><a href="markov-chains-mcmc.html"><span class="n">8</span><span class="t">Markov Chains on General State Spaces: Metropolis–Hastings and Gibbs</span><span class="d">Invariance, reversibility and convergence in total variation; the Metropolis–Hastings kernel; Gibbs sampling and data augmentation; diagnostics.</span></a></li>
+        <li><a href="langevin-hmc.html"><span class="n">9</span><span class="t">Langevin Dynamics and Hamiltonian Monte Carlo</span><span class="d">Langevin diffusions, ULA and MALA, Hamiltonian dynamics, leapfrog, HMC and NUTS, and difficult geometries.</span></a></li>
+        <li><a href="sequential-monte-carlo.html"><span class="n">10</span><span class="t">Sequential Monte Carlo and Particle Filters</span><span class="d">Filtering in state-space models, particle filters and resampling, unbiased evidence estimates, SMC samplers and tempering, particle MCMC.</span></a></li>
+      </ul>
+
+      <p class="part-heading"><span>Part IV</span>Variational Inference</p>
+      <ul class="toc-list">
+        <li><a href="variational-inference.html"><span class="n">11</span><span class="t">Variational Inference: The ELBO, CAVI, and Stochastic VI</span><span class="d">The ELBO identity, reverse versus forward KL, mean-field coordinate ascent, conjugate exponential families and stochastic variational inference.</span></a></li>
+        <li><a href="black-box-vi-vaes.html"><span class="n">12</span><span class="t">Black-Box VI, Reparameterization, and Variational Autoencoders</span><span class="d">Score-function and pathwise gradients, ADVI, amortized inference, VAEs, importance-weighted bounds and hierarchical VAEs.</span></a></li>
+        <li><a href="normalizing-flows.html"><span class="n">13</span><span class="t">Normalizing Flows</span><span class="d">Push-forward densities, coupling and autoregressive flows, maximum likelihood as forward KL, and continuous normalizing flows.</span></a></li>
+      </ul>
+
+      <p class="part-heading"><span>Part V</span>Bayesian Nonparametrics</p>
+      <ul class="toc-list">
+        <li><a href="dirichlet-process-mixtures.html"><span class="n">14</span><span class="t">Dirichlet Process Mixtures: Inference and Beyond</span><span class="d">Random partitions and the EPPF, collapsed and slice Gibbs samplers, truncated variational inference, Pitman–Yor processes, and what the posterior says about the number of clusters.</span></a></li>
+        <li><a href="random-measures-ibp.html"><span class="n">15</span><span class="t">Completely Random Measures, the Indian Buffet Process, and Hierarchical Processes</span><span class="d">Poisson processes and Kingman's theorem, the DP as a normalized gamma process, latent features with the IBP and beta process, and the hierarchical Dirichlet process.</span></a></li>
+        <li><a href="gaussian-processes-in-practice.html"><span class="n">16</span><span class="t">Gaussian Processes in Practice and Theory</span><span class="d">Non-Gaussian likelihoods, sparse and variational GPs, random features and state-space GPs, posterior contraction, and neural networks as Gaussian processes.</span></a></li>
+      </ul>
+
+      <p class="part-heading"><span>Part VI</span>Diffusion and Flows</p>
+      <ul class="toc-list">
+        <li><a href="stochastic-calculus.html"><span class="n">17</span><span class="t">Stochastic Calculus for Generative Models</span><span class="d">Brownian motion, the Itô integral and Itô's formula, SDEs and Euler–Maruyama, the Ornstein–Uhlenbeck process, Fokker–Planck, and Girsanov's theorem.</span></a></li>
+        <li><a href="score-based-diffusion.html"><span class="n">18</span><span class="t">Score-Based Diffusion and Time Reversal</span><span class="d">Forward noising SDEs, time reversal, score matching and denoising score matching, Tweedie's formula, DDPM, and likelihood bounds.</span></a></li>
+        <li><a href="probability-flow-sampling-guidance.html"><span class="n">19</span><span class="t">Probability-Flow ODEs, Samplers, and Guidance</span><span class="d">The probability-flow ODE, exact likelihoods, stochastic and deterministic samplers, few-step generation, and classifier and classifier-free guidance.</span></a></li>
+        <li><a href="flow-matching.html"><span class="n">20</span><span class="t">Flow Matching, Rectified Flow, and Stochastic Interpolants</span><span class="d">Probability paths and the continuity equation, conditional flow matching, Gaussian paths, rectified flow, stochastic interpolants and OT couplings.</span></a></li>
+        <li><a href="schrodinger-bridges-ot.html"><span class="n">21</span><span class="t">Schrödinger Bridges and Optimal Transport</span><span class="d">Monge and Kantorovich, Brenier, entropic OT and Sinkhorn, the Schrödinger bridge on path space, IPF and bridge matching.</span></a></li>
+        <li><a href="diffusion-inverse-problems.html"><span class="n">22</span><span class="t">Diffusion Models for Bayesian Inverse Problems</span><span class="d">Posterior scores, DPS and its bias, SMC and twisted diffusion samplers, and calibrated posterior sampling with generative priors.</span></a></li>
+      </ul>
+    </div>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page"></aside>
+</div>
+</body>
+</html>

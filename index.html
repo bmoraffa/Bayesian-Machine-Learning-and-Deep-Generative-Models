@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayesian Machine Learning and Deep Generative Models</title>
+<meta name="claude:search" content="A graduate course website with full lecture notes on Bayesian machine learning and deep generative models, built on measure-theoretic probability. Readers move through nineteen chapters on Bayesian inference, MCMC, sequential Monte Carlo, variational inference, normalizing flows, diffusion models, flow matching and Schrödinger bridges, with proofs, figures and exercises, in a book-like layout with light and dark modes.">
+<meta name="description" content="Graduate course notes: measure-theoretic probability, Bayesian inference, MCMC, sequential Monte Carlo, variational inference, normalizing flows, diffusion models, flow matching, Schrödinger bridges and diffusion posterior sampling.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var t=localStorage.getItem("bmml-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="assets/js/site.js"></script>
+</head>
+<body data-page="index" data-root="./">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><em>∇ log p<sub>t</sub></em>Bayesian Machine Learning and Deep Generative Models</a>
+    <nav aria-label="Main">
+      <a href="notes/index.html">Notes</a>
+      <a href="syllabus.html">Syllabus</a>
+    </nav>
+    <span data-theme-slot></span>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <p class="hero-eyebrow">Graduate course notes</p>
+    <h1>Bayesian Machine Learning and <em>Deep Generative Models</em></h1>
+    <p class="hero-lede">From measure-theoretic probability to diffusion models and flow matching. These notes teach the measure theory and stochastic calculus that modern inference needs, then use it to build Bayesian statistics and nonparametrics, Markov chain and sequential Monte Carlo, variational inference, normalizing flows, score-based diffusion, flow matching and Schrödinger bridges, and end by placing a learned generative prior back inside Bayes' theorem.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="notes/measure-spaces-probability.html">Start reading
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="syllabus.html">Read the syllabus</a>
+    </div>
+
+    <aside class="hero-formula" aria-label="Two equations that frame the course">
+      <p>Bayes' theorem, in general form</p>
+      \[ \Pi(\dd\theta \given x) \;=\; \frac{p_\theta(x)\,\Pi(\dd\theta)}{\int_\Theta p_\vartheta(x)\,\Pi(\dd\vartheta)} \]
+      <hr>
+      <p>Probability-flow ODE</p>
+      \[ \frac{\dd x}{\dd t} \;=\; f(x,t) - \tfrac12\, g(t)^2\, \nabla_x \log p_t(x) \]
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="label">The arc of the course</p>
+          <h2>From a posterior we cannot compute to dynamics that sample it</h2>
+        </div>
+        <p>Every part answers a question the previous part leaves open. We make Bayes' theorem precise, learn to sample and approximate the posteriors it defines, and then learn the stochastic dynamics that carry noise to data, which turn out to be posterior samplers too.</p>
+      </div>
+      <ol class="chain">
+        <li class="key"><div class="step">Make it precise</div><div class="node"><a href="notes/measure-spaces-probability.html">Measures and kernels</a></div><div class="how">Densities as Radon–Nikodym derivatives, conditioning as disintegration.</div></li>
+        <li><div class="step">State the target</div><div class="node"><a href="notes/conditional-expectation-bayes.html">Bayes' theorem</a></div><div class="how">The posterior as a measure, for any dominated model.</div></li>
+        <li><div class="step">Ask when it works</div><div class="node"><a href="notes/decision-theory-asymptotics.html">Consistency and BvM</a></div><div class="how">Decisions, contraction, and when posteriors become Gaussian.</div></li>
+        <li><div class="step">Sample it</div><div class="node"><a href="notes/markov-chains-mcmc.html">MCMC and SMC</a></div><div class="how">Markov chains, Hamiltonian dynamics and particle systems that target the posterior.</div></li>
+        <li class="key"><div class="step">Optimize instead</div><div class="node"><a href="notes/variational-inference.html">Variational inference</a></div><div class="how">The ELBO, reparameterization, VAEs and normalizing flows.</div></li>
+        <li><div class="step">Let the model grow</div><div class="node"><a href="notes/dirichlet-process-mixtures.html">Bayesian nonparametrics</a></div><div class="how">Infinite mixtures, random measures, latent features and Gaussian processes at scale.</div></li>
+        <li class="key"><div class="step">Transport noise to data</div><div class="node"><a href="notes/score-based-diffusion.html">Diffusion and flow matching</a></div><div class="how">Time-reversed SDEs, scores, probability flows and velocities.</div></li>
+        <li><div class="step">Close the loop</div><div class="node"><a href="notes/diffusion-inverse-problems.html">Posterior sampling</a></div><div class="how">Bridges, optimal transport and generative priors inside Bayes' theorem.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="label">The notes</p>
+          <h2>Twenty-two chapters in six parts</h2>
+        </div>
+        <p>Each chapter states its results precisely, proves the ones the course relies on, works examples with numbers, checks a key result in a few lines of code, and ends with exercises and further reading.</p>
+      </div>
+      <div class="parts">
+        <article class="part-card">
+          <p class="pnum">Part I</p>
+          <h3>Measure-Theoretic Foundations</h3>
+          <p>Exactly the measure theory the rest of the course uses, taught from the beginning.</p>
+          <ol>
+            <li><a href="notes/measure-spaces-probability.html"><span class="n">1</span>Measure Spaces and Probability<span class="arrow">→</span></a></li>
+            <li><a href="notes/integration-radon-nikodym.html"><span class="n">2</span>Integration, Densities, and Radon–Nikodym<span class="arrow">→</span></a></li>
+            <li><a href="notes/conditional-expectation-bayes.html"><span class="n">3</span>Conditional Expectation, Kernels, and Bayes' Theorem<span class="arrow">→</span></a></li>
+          </ol>
+        </article>
+        <article class="part-card">
+          <p class="pnum">Part II</p>
+          <h3>Bayesian Inference</h3>
+          <p>Models, priors and exchangeability; decisions and asymptotics; Bayesian nonparametrics.</p>
+          <ol>
+            <li><a href="notes/bayesian-models-exchangeability.html"><span class="n">4</span>Bayesian Models and Exchangeability<span class="arrow">→</span></a></li>
+            <li><a href="notes/decision-theory-asymptotics.html"><span class="n">5</span>Decision Theory, Consistency, and Bernstein–von Mises<span class="arrow">→</span></a></li>
+            <li><a href="notes/gaussian-dirichlet-processes.html"><span class="n">6</span>Gaussian Processes and Dirichlet Processes<span class="arrow">→</span></a></li>
+          </ol>
+        </article>
+        <article class="part-card">
+          <p class="pnum">Part III</p>
+          <h3>Monte Carlo</h3>
+          <p>Importance sampling, Markov chains on general spaces, gradient-based MCMC and particle methods.</p>
+          <ol>
+            <li><a href="notes/monte-carlo-importance-sampling.html"><span class="n">7</span>Monte Carlo and Importance Sampling<span class="arrow">→</span></a></li>
+            <li><a href="notes/markov-chains-mcmc.html"><span class="n">8</span>Markov Chains, Metropolis–Hastings, and Gibbs<span class="arrow">→</span></a></li>
+            <li><a href="notes/langevin-hmc.html"><span class="n">9</span>Langevin Dynamics and Hamiltonian Monte Carlo<span class="arrow">→</span></a></li>
+            <li><a href="notes/sequential-monte-carlo.html"><span class="n">10</span>Sequential Monte Carlo and Particle Filters<span class="arrow">→</span></a></li>
+          </ol>
+        </article>
+        <article class="part-card">
+          <p class="pnum">Part IV</p>
+          <h3>Variational Inference</h3>
+          <p>Inference as optimization, gradient estimators, amortization, and flexible families built from transport maps.</p>
+          <ol>
+            <li><a href="notes/variational-inference.html"><span class="n">11</span>The ELBO, CAVI, and Stochastic VI<span class="arrow">→</span></a></li>
+            <li><a href="notes/black-box-vi-vaes.html"><span class="n">12</span>Black-Box VI, Reparameterization, and VAEs<span class="arrow">→</span></a></li>
+            <li><a href="notes/normalizing-flows.html"><span class="n">13</span>Normalizing Flows<span class="arrow">→</span></a></li>
+          </ol>
+        </article>
+        <article class="part-card">
+          <p class="pnum">Part V</p>
+          <h3>Bayesian Nonparametrics</h3>
+          <p>Models whose complexity grows with the data: Dirichlet process mixtures, completely random measures, the Indian buffet process, hierarchical processes, and Gaussian processes in practice and theory.</p>
+          <ol>
+            <li><a href="notes/dirichlet-process-mixtures.html"><span class="n">14</span>Dirichlet Process Mixtures<span class="arrow">→</span></a></li>
+            <li><a href="notes/random-measures-ibp.html"><span class="n">15</span>Random Measures, the Indian Buffet Process, and Hierarchies<span class="arrow">→</span></a></li>
+            <li><a href="notes/gaussian-processes-in-practice.html"><span class="n">16</span>Gaussian Processes in Practice and Theory<span class="arrow">→</span></a></li>
+          </ol>
+        </article>
+        <article class="part-card">
+          <p class="pnum">Part VI</p>
+          <h3>Diffusion and Flows</h3>
+          <p>Stochastic calculus, score-based diffusion, probability-flow ODEs and guidance, flow matching, Schrödinger bridges, and diffusion priors for inverse problems.</p>
+          <ol>
+            <li><a href="notes/stochastic-calculus.html"><span class="n">17</span>Stochastic Calculus for Generative Models<span class="arrow">→</span></a></li>
+            <li><a href="notes/score-based-diffusion.html"><span class="n">18</span>Score-Based Diffusion and Time Reversal<span class="arrow">→</span></a></li>
+            <li><a href="notes/probability-flow-sampling-guidance.html"><span class="n">19</span>Probability-Flow ODEs, Samplers, and Guidance<span class="arrow">→</span></a></li>
+            <li><a href="notes/flow-matching.html"><span class="n">20</span>Flow Matching, Rectified Flow, and Interpolants<span class="arrow">→</span></a></li>
+            <li><a href="notes/schrodinger-bridges-ot.html"><span class="n">21</span>Schrödinger Bridges and Optimal Transport<span class="arrow">→</span></a></li>
+            <li><a href="notes/diffusion-inverse-problems.html"><span class="n">22</span>Diffusion for Bayesian Inverse Problems<span class="arrow">→</span></a></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="label">How the course works</p>
+          <h2>Precise, proved, and computed</h2>
+        </div>
+        <p>The aim is that students can read current research in inference and generative modeling, and build and analyze such methods themselves.</p>
+      </div>
+      <div class="principles">
+        <div class="principle"><span class="pi">i.</span><h3>Measure theory, only what is needed</h3><p>Part I teaches σ-algebras, integration, Radon–Nikodym derivatives and kernels from scratch, each motivated by a later use.</p></div>
+        <div class="principle"><span class="pi">ii.</span><h3>Prove what we use</h3><p>Results the course depends on are stated precisely and proved; longer foundational proofs are sketched with references.</p></div>
+        <div class="principle"><span class="pi">iii.</span><h3>One thread throughout</h3><p>Bayes' theorem defines the target; Monte Carlo, variational inference and transport by SDEs and ODEs are three ways to reach it.</p></div>
+        <div class="principle"><span class="pi">iv.</span><h3>Check it numerically</h3><p>Every chapter verifies a key result with a short, runnable computation.</p></div>
+        <div class="principle"><span class="pi">v.</span><h3>Know when it fails</h3><p>Each method comes with its failure modes: degenerate weights, slow mixing, mode-seeking, discretization error, biased guidance.</p></div>
+        <div class="principle"><span class="pi">vi.</span><h3>Connected to research</h3><p>The notes end where current work is: flow matching, Schrödinger bridges and posterior sampling with diffusion priors.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Bayesian Machine Learning and Deep Generative Models · Bahman Moraffah</span>
+    <span><a href="notes/index.html">All notes</a> · <a href="syllabus.html">Syllabus</a> · <a href="https://bmoraffa.github.io/bayesian-methods-for-machine-learning/">Undergraduate notes</a></span>
+  </div>
+</footer>
+</body>
+</html>
